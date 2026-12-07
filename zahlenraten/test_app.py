@@ -2,10 +2,23 @@
 import sqlite3
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
 from app import create_app
+
+
+@contextmanager
+def open_db(path):
+    # "with sqlite3.connect()" schließt die Verbindung nicht; unter Windows
+    # bleibt die Datei sonst gesperrt und das Temp-Verzeichnis lässt sich nicht löschen.
+    db = sqlite3.connect(path)
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
 
 
 class GameTests(unittest.TestCase):
@@ -33,12 +46,17 @@ class GameTests(unittest.TestCase):
     def row(self, client=None):
         with (client or self.client).session_transaction() as session:
             game_id = session["game_id"]
-        with sqlite3.connect(self.database) as db:
+        with open_db(self.database) as db:
             db.row_factory = sqlite3.Row
             return db.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
 
     def guess(self, number):
         return self.post("/game", {"guess": str(number), "attempts": self.row()["attempts"]})
+
+    def test_rules_page(self):
+        response = self.client.get("/rules")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Spielregeln", response.get_data(as_text=True))
 
     def test_complete_game_and_history(self):
         self.start()
@@ -122,7 +140,7 @@ class GameTests(unittest.TestCase):
         self.assertIn("150 liegt außerhalb des Spielbereichs", page)
         self.assertIn('value="150"', page)
         self.assertEqual(self.row()["attempts"], 3)
-        with sqlite3.connect(self.database) as db:
+        with open_db(self.database) as db:
             values = db.execute("SELECT number FROM guesses ORDER BY sequence").fetchall()
         self.assertEqual(values, [(50,), (25,), (42,)])
         self.guess(46)
@@ -152,10 +170,10 @@ class GameTests(unittest.TestCase):
         self.guess(20)
         self.guess(44)
         # Simuliert das alte Schema ohne Verlaufstabelle.
-        with sqlite3.connect(self.database) as db:
+        with open_db(self.database) as db:
             db.execute("DROP TABLE guesses")
         create_app(self.config)
-        with sqlite3.connect(self.database) as db:
+        with open_db(self.database) as db:
             self.assertEqual(db.execute("SELECT attempts, won FROM games").fetchone(), (2, 1))
             self.assertEqual(db.execute("SELECT sequence, number FROM guesses").fetchall(), [(2, 44)])
 
