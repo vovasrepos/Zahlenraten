@@ -29,6 +29,8 @@
         <div class="guess-controls">
             <input id="guess" name="guess" type="text" inputmode="numeric" maxlength="100" required
                    value="{{ raw_guess }}" autocomplete="off" data-autofocus
+                   data-lower="{{ lower }}" data-upper="{{ upper }}"
+                   aria-keyshortcuts="ArrowUp ArrowDown PageUp PageDown Escape"
                    aria-describedby="feedback range-text guess-hint{% if errors %} guess-errors{% endif %}"
                    {% if errors %}aria-invalid="true"{% endif %}>
             <button type="submit" class="button">Raten</button>
@@ -36,9 +38,9 @@
         {% if errors %}
         <div class="error-message" id="guess-errors" role="alert"><span class="error-icon" aria-hidden="true">!</span><div>{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div></div>
         {% else %}
-        <p class="hint" id="guess-hint">Ganze Zahl von 0 bis 100 · mit <kbd>Enter</kbd> abschicken</p>
+        <p class="hint" id="guess-hint">Ganze Zahl von 0 bis 100 · mit <kbd>Enter</kbd> abschicken · <kbd>↑</kbd> <kbd>↓</kbd> ändern (<kbd>Umschalt</kbd> ±10) · <kbd>Esc</kbd> leeren</p>
         {% endif %}
-        {% if errors %}<span id="guess-hint" class="sr-only">Ganze Zahl von 0 bis 100. Mit Enter abschicken.</span>{% endif %}
+        {% if errors %}<span id="guess-hint" class="sr-only">Ganze Zahl von 0 bis 100. Mit Enter abschicken. Pfeiltasten ändern die Zahl, mit Umschalt um 10. Escape leert das Feld.</span>{% endif %}
     </form>
 </section>
 <section class="panel tips-panel" aria-labelledby="tips-title">

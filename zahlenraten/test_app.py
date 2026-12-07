@@ -58,6 +58,16 @@ class GameTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("Spielregeln", response.get_data(as_text=True))
 
+    def test_keyboard_support(self):
+        self.assertIn('href="/rules"', self.client.get("/").get_data(as_text=True))
+        page = self.start(44).get_data(as_text=True)
+        self.assertIn('data-lower="0" data-upper="100"', page)
+        self.assertIn("keyboard.js", page)
+        page = self.guess(30).get_data(as_text=True)
+        self.assertIn('data-lower="31" data-upper="100"', page)
+        page = self.guess(44).get_data(as_text=True)
+        self.assertIn('data-shortcut="n"', page)
+
     def test_complete_game_and_history(self):
         self.start()
         self.assertIn("63 ist zu groß.", self.guess(63).get_data(as_text=True))
