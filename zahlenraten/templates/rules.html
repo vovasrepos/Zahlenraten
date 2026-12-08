@@ -12,8 +12,16 @@
         <li>Abgebrochene Spiele kommen nicht in die Bestenliste.</li>
     </ul>
     <h2 id="keyboard-title">Bedienung mit der Tastatur</h2>
-    <p>Zahlenraten lässt sich komplett ohne Maus spielen, sogar nur mit Pfeiltasten und <kbd>Enter</kbd>. Ganz oben führt „Zum Inhalt springen“ direkt zum Spiel.</p>
-    {% include "shortcuts.html" %}
+    <p>Zahlenraten lässt sich komplett ohne Maus spielen. Dafür reichen drei Tasten:</p>
+    <table class="shortcut-table">
+        <caption class="sr-only">Tasten für die Bedienung</caption>
+        <thead><tr><th scope="col">Taste</th><th scope="col">Wirkung</th></tr></thead>
+        <tbody>
+            <tr><td><kbd>Tab</kbd></td><td>zum nächsten Feld oder Button (mit <kbd>Umschalt</kbd> zurück)</td></tr>
+            <tr><td><kbd>Enter</kbd></td><td>abschicken oder Button auslösen</td></tr>
+            <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>im Zahlenfeld die Zahl um 1 ändern</td></tr>
+        </tbody>
+    </table>
     <div class="actions">
         <a class="button" href="{{ url_for('index') }}">Zum Spiel <span aria-hidden="true">→</span></a>
     </div>

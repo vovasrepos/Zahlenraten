@@ -189,16 +189,9 @@ td:first-child, td:last-child { font-weight: 700; }
  .tip-number { font-size: 19px; }
  .tip-tag { font-size: 13px; }
 }
-/* Tastenkürzel-Tabelle auf der Regelseite */
-.shortcut-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-.shortcut-table th, .shortcut-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-.shortcut-table td:first-child { width: 44%; line-height: 2; }
-.shortcut-table td { font-size: 17px; }
-@media (max-width: 760px) {
-    /* Tabelle stapeln: Tasten oben, Wirkung und Ort darunter */
-    .shortcut-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-    .shortcut-table tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--border); }
-    .shortcut-table td { display: block; border: 0; padding: 2px 0; }
-    .shortcut-table td:first-child { width: auto; }
-    .shortcut-table td:last-child { font-size: 14px; color: var(--muted); }
-}
+/* Tasten-Tabelle auf der Regelseite */
+.shortcut-table { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+.shortcut-table th, .shortcut-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 17px; }
+.shortcut-table th:first-child { width: 30%; }
+.shortcut-table th:last-child { width: auto; }
+.shortcut-table td:last-child { font-weight: 400; }

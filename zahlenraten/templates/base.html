@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Zahlenraten{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script src="{{ url_for('static', filename='keyboard.js') }}" defer></script>
 </head>
 <body class="{% if active_game %}playing{% endif %}">
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -17,13 +16,13 @@
                 <span class="player-name">Spieler: <strong>{{ game['player_name'] }}</strong></span>
                 <form action="{{ url_for('end_game') }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
-                    <button class="button secondary end-button" type="submit" accesskey="x" aria-keyshortcuts="Alt+X"><span class="desktop-word">Spiel </span>beenden</button>
+                    <button class="button secondary end-button" type="submit"><span class="desktop-word">Spiel </span>beenden</button>
                 </form>
             </div>
             {% else %}
             <nav aria-label="Hauptnavigation">
-                <a href="{{ url_for('rules') }}" accesskey="r" aria-keyshortcuts="Alt+R"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
-                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}" accesskey="b" aria-keyshortcuts="Alt+B">Bestenliste</a>
+                <a href="{{ url_for('rules') }}"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
+                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}">Bestenliste</a>
             </nav>
             {% endif %}
         </div>

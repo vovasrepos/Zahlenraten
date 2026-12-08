@@ -59,20 +59,20 @@ class GameTests(unittest.TestCase):
         self.assertIn("Spielregeln", response.get_data(as_text=True))
 
     def test_keyboard_support(self):
+        # Nur HTML: autofocus setzt den Cursor, Tab und Enter erledigen den Rest.
         start_page = self.client.get("/").get_data(as_text=True)
-        self.assertIn('href="/rules" accesskey="r"', start_page)
+        self.assertIn("autofocus", start_page)
+        self.assertNotIn("<script", start_page)
         rules_page = self.client.get("/rules").get_data(as_text=True)
         self.assertIn("Bedienung mit der Tastatur", rules_page)
-        self.assertIn("nur mit Pfeiltasten", rules_page)
+        self.assertIn("<kbd>Tab</kbd>", rules_page)
         page = self.start(44).get_data(as_text=True)
         self.assertIn('min="0" max="100"', page)
-        self.assertIn("keyboard.js", page)
+        self.assertIn("autofocus", page)
         page = self.guess(30).get_data(as_text=True)
         self.assertIn('min="31" max="100"', page)
         page = self.guess(44).get_data(as_text=True)
-        self.assertIn('accesskey="n"', page)
-        self.assertIn('accesskey="a"', page)
-        self.assertIn('accesskey="s"', start_page)
+        self.assertIn("<kbd>Tab</kbd>", page)
 
     def test_complete_game_and_history(self):
         self.start()

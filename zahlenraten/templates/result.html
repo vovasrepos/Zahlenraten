@@ -16,11 +16,11 @@
         <form method="post" action="{{ url_for('index') }}">
             <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
             <input type="hidden" name="player_name" value="{{ game['player_name'] }}">
-            <button type="submit" class="button" accesskey="n" aria-keyshortcuts="Alt+N">Nochmal spielen</button>
+            <button type="submit" class="button">Nochmal spielen</button>
         </form>
-        <a class="button secondary" href="{{ url_for('index') }}" accesskey="a" aria-keyshortcuts="Alt+A">Mit anderem Namen spielen</a>
+        <a class="button secondary" href="{{ url_for('index') }}">Mit anderem Namen spielen</a>
     </div>
-    <p class="hint">Tastatur: <kbd>↓</kbd> <kbd>↑</kbd> zu den Schaltflächen, <kbd>Enter</kbd> auslösen · <kbd>Alt</kbd>+<kbd>N</kbd> nochmal spielen · <kbd>Alt</kbd>+<kbd>A</kbd> mit anderem Namen</p>
+    <p class="hint">Mit <kbd>Tab</kbd> zu den Schaltflächen, mit <kbd>Enter</kbd> auslösen</p>
 </section>
 {% include "leaderboard.html" %}
 {% endblock %}
