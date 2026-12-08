@@ -64,3 +64,50 @@ const focusHashTarget = () => {
 };
 window.addEventListener('hashchange', focusHashTarget);
 focusHashTarget();
+
+// Pfeiltasten-Navigation: ↓/→ springt zum nächsten, ↑/← zum vorherigen bedienbaren
+// Element (Links, Schaltflächen, Felder). Enter oder Leertaste löst es aus.
+// In Textfeldern bleiben die Pfeile fürs Bearbeiten: ← / → verlassen das Feld erst am
+// Anfang bzw. Ende des Textes (oder wenn alles markiert ist). Im Tippfeld ändern
+// ↑/↓ weiterhin die Zahl (siehe oben).
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type="hidden"]):not([disabled]), select, textarea, [tabindex="0"]';
+const focusables = () => {
+    const scope = dialog && dialog.open ? dialog : document;
+    return [...scope.querySelectorAll(FOCUSABLE)].filter((el) =>
+        !el.closest('[hidden]') && el.getClientRects().length > 0 &&
+        (scope === dialog || !el.closest('dialog')));
+};
+const moveFocus = (direction) => {
+    const items = focusables();
+    const current = document.activeElement;
+    let next;
+    if (direction > 0) {
+        next = items.find((el) => current === document.body ||
+            current.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !current.contains(el));
+    } else {
+        next = items.reverse().find((el) => current !== document.body &&
+            current.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING && !el.contains(current));
+    }
+    if (next) next.focus();
+    return Boolean(next);
+};
+const isTextField = (el) => el.matches('input:not([type="checkbox"]):not([type="radio"]), textarea');
+document.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const el = document.activeElement;
+    // Enter schaltet Kontrollkästchen um (sonst nur Leertaste).
+    if (event.key === 'Enter' && el.matches('input[type="checkbox"]')) {
+        event.preventDefault();
+        el.click();
+        return;
+    }
+    const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!direction) return;
+    if (isTextField(el)) {
+        const start = el.selectionStart, end = el.selectionEnd, length = el.value.length;
+        const allSelected = start === 0 && end === length;
+        if (event.key === 'ArrowLeft' && !(end === 0 || allSelected)) return;
+        if (event.key === 'ArrowRight' && !(start === length || allSelected)) return;
+    }
+    if (moveFocus(direction)) event.preventDefault();
+});
