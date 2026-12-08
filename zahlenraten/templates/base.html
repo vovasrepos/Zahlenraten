@@ -15,6 +15,7 @@
             <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon" aria-hidden="true">?</span><span>Zahlenraten</span></a>
             {% if active_game %}
             <div class="game-navigation">
+                <button class="shortcut-button" type="button" data-shortcut="?" aria-keyshortcuts="Shift+?" aria-haspopup="dialog" aria-controls="shortcuts" hidden><kbd aria-hidden="true">?</kbd> Tastenkürzel</button>
                 <span class="player-name">Spieler: <strong>{{ game['player_name'] }}</strong></span>
                 <form action="{{ url_for('end_game') }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
@@ -23,8 +24,9 @@
             </div>
             {% else %}
             <nav aria-label="Hauptnavigation">
-                <a href="{{ url_for('rules') }}"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
-                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}">Bestenliste</a>
+                <a href="{{ url_for('rules') }}" data-shortcut="r" aria-keyshortcuts="R"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
+                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}" data-shortcut="b" aria-keyshortcuts="B">Bestenliste</a>
+                <button class="shortcut-button" type="button" data-shortcut="?" aria-keyshortcuts="Shift+?" aria-haspopup="dialog" aria-controls="shortcuts" hidden><kbd aria-hidden="true">?</kbd> Tastenkürzel</button>
             </nav>
             {% endif %}
         </div>
@@ -32,5 +34,12 @@
     <main id="main-content" class="layout {% block layout_class %}{% endblock %}" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
+    <dialog id="shortcuts" class="shortcut-dialog" aria-labelledby="shortcuts-title">
+        <h2 id="shortcuts-title" tabindex="-1" autofocus>Tastenkürzel</h2>
+        {% include "shortcuts.html" %}
+        <label class="toggle"><input type="checkbox" id="shortcuts-enabled" checked> Einzeltasten-Kürzel (N, A, R, B, ?) aktiv</label>
+        <p class="hint">Ausschalten, wenn du z.&nbsp;B. Spracheingabe nutzt und Tasten versehentlich auslöst. Die Einstellung wird in diesem Browser gespeichert.</p>
+        <form method="dialog"><button class="button" type="submit">Schließen</button></form>
+    </dialog>
 </body>
 </html>

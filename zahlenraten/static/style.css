@@ -35,7 +35,7 @@ input:not([type="hidden"]) { width: 100%; min-width: 0; height: 59px; border: 2p
 input[aria-invalid="true"] { border-color: #a51d13; background: #fffafa; }
 .hint { color: var(--muted); font-size: 16px; line-height: 1.45; }
 p.hint { margin: 10px 0 0; }
-kbd { font-family: inherit; font-weight: 700; background: #f5f3ed; border: 1px solid #c9c4b6; border-radius: 5px; padding: 2px 7px; }
+kbd { font-variant-emoji: text; font-family: Arial, "Segoe UI Symbol", Helvetica, sans-serif; font-weight: 700; background: #f5f3ed; border: 1px solid #c9c4b6; border-radius: 5px; padding: 2px 7px; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 .start-actions { margin-top: 28px; gap: 22px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 15px; border: 2px solid var(--blue); padding: 15px 26px; min-height: 60px; border-radius: 10px; background: var(--blue); color: #fff; font-size: 19px; font-weight: 700; line-height: 1.4; text-align: center; cursor: pointer; text-decoration: none; }
@@ -189,3 +189,17 @@ td:first-child, td:last-child { font-weight: 700; }
  .tip-number { font-size: 19px; }
  .tip-tag { font-size: 13px; }
 }
+/* Tastenkürzel-Übersicht */
+.shortcut-button { font: inherit; font-weight: 700; background: none; border: 0; color: var(--blue); cursor: pointer; padding: 8px 4px; display: inline-flex; align-items: center; gap: 8px; }
+.shortcut-button:hover { text-decoration: underline; }
+.shortcut-dialog { max-width: 760px; width: calc(100% - 32px); max-height: calc(100% - 32px); border: 0; border-radius: 16px; padding: 28px 32px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.shortcut-dialog::backdrop { background: rgba(20, 25, 45, .55); }
+.shortcut-dialog h2 { margin-top: 0; }
+.shortcut-dialog form { margin-top: 24px; }
+.shortcut-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.shortcut-table th, .shortcut-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.shortcut-table td:first-child { width: 44%; line-height: 2; }
+.shortcut-table td { font-size: 17px; }
+.shortcut-dialog h2:focus { outline: none; }
+.toggle { display: flex; align-items: center; gap: 10px; margin-top: 20px; font-weight: 700; }
+.toggle input { width: 22px; height: 22px; }
