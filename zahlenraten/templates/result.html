@@ -3,7 +3,7 @@
 {% block content %}
 <section class="panel result-panel" aria-labelledby="result-title">
     <div class="success-icon" aria-hidden="true">✓</div>
-    <h1 id="result-title" tabindex="-1" data-autofocus>Richtig! Die Zahl war {{ game['secret_number'] }}.</h1>
+    <h1 id="result-title" tabindex="-1" autofocus>Richtig! Die Zahl war {{ game['secret_number'] }}.</h1>
     <p class="result-description">Du hast <strong>{{ game['attempts'] }} Versuch{% if game['attempts'] != 1 %}e{% endif %}</strong> gebraucht – das ist <strong>Platz {{ own['place'] }}</strong> in der Bestenliste.</p>
     <p class="saved"><span aria-hidden="true">✓</span> Ergebnis gespeichert</p>
     <section class="journey" aria-labelledby="journey-title">
@@ -16,11 +16,11 @@
         <form method="post" action="{{ url_for('index') }}">
             <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
             <input type="hidden" name="player_name" value="{{ game['player_name'] }}">
-            <button type="submit" class="button" data-shortcut="n" accesskey="n" aria-keyshortcuts="N Alt+N">Nochmal spielen</button>
+            <button type="submit" class="button" accesskey="n" aria-keyshortcuts="Alt+N">Nochmal spielen</button>
         </form>
-        <a class="button secondary" href="{{ url_for('index') }}" data-shortcut="a" accesskey="a" aria-keyshortcuts="A Alt+A">Mit anderem Namen spielen</a>
+        <a class="button secondary" href="{{ url_for('index') }}" accesskey="a" aria-keyshortcuts="Alt+A">Mit anderem Namen spielen</a>
     </div>
-    <p class="hint">Tastatur: <kbd>N</kbd> nochmal spielen · <kbd>A</kbd> mit anderem Namen · <kbd>↓</kbd> <kbd>↑</kbd> zu den Schaltflächen, <kbd>Enter</kbd> auslösen · ohne JavaScript: <kbd>Alt</kbd>+<kbd>N</kbd> / <kbd>Alt</kbd>+<kbd>A</kbd></p>
+    <p class="hint">Tastatur: <kbd>↓</kbd> <kbd>↑</kbd> zu den Schaltflächen, <kbd>Enter</kbd> auslösen · <kbd>Alt</kbd>+<kbd>N</kbd> nochmal spielen · <kbd>Alt</kbd>+<kbd>A</kbd> mit anderem Namen</p>
 </section>
 {% include "leaderboard.html" %}
 {% endblock %}

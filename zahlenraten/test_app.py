@@ -60,19 +60,17 @@ class GameTests(unittest.TestCase):
 
     def test_keyboard_support(self):
         start_page = self.client.get("/").get_data(as_text=True)
-        self.assertIn('href="/rules" data-shortcut="r"', start_page)
-        self.assertIn('<dialog id="shortcuts"', start_page)
-        self.assertIn('id="shortcuts-enabled"', start_page)
+        self.assertIn('href="/rules" accesskey="r"', start_page)
         rules_page = self.client.get("/rules").get_data(as_text=True)
         self.assertIn("Bedienung mit der Tastatur", rules_page)
         self.assertIn("nur mit Pfeiltasten", rules_page)
         page = self.start(44).get_data(as_text=True)
-        self.assertIn('data-lower="0" data-upper="100"', page)
+        self.assertIn('min="0" max="100"', page)
         self.assertIn("keyboard.js", page)
         page = self.guess(30).get_data(as_text=True)
-        self.assertIn('data-lower="31" data-upper="100"', page)
+        self.assertIn('min="31" max="100"', page)
         page = self.guess(44).get_data(as_text=True)
-        self.assertIn('data-shortcut="n" accesskey="n"', page)
+        self.assertIn('accesskey="n"', page)
         self.assertIn('accesskey="a"', page)
         self.assertIn('accesskey="s"', start_page)
 
