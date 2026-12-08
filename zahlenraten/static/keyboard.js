@@ -77,21 +77,26 @@ const focusables = () => {
         !el.closest('[hidden]') && el.getClientRects().length > 0 &&
         (scope === dialog || !el.closest('dialog')));
 };
+// a liegt im Dokument hinter b (ein Container wie <main> liegt vor seinem Inhalt).
+const follows = (a, b) => Boolean(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
 const moveFocus = (direction) => {
-    const items = focusables();
     const current = document.activeElement;
-    let next;
-    if (direction > 0) {
-        next = items.find((el) => current === document.body ||
-            current.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !current.contains(el));
-    } else {
-        next = items.reverse().find((el) => current !== document.body &&
-            current.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING && !el.contains(current));
-    }
+    const items = focusables();                         // Links, Schaltflächen, Felder
+    const next = direction > 0
+        ? items.find((el) => follows(el, current))
+        : items.reverse().find((el) => follows(current, el));
     if (next) next.focus();
     return Boolean(next);
 };
 const isTextField = (el) => el.matches('input:not([type="checkbox"]):not([type="radio"]), textarea');
+// ← / → verlassen ein Textfeld nur am Rand des Textes oder wenn alles markiert ist.
+const atEdge = (el, key) => {
+    const { selectionStart: start, selectionEnd: end, value } = el;
+    const allSelected = start === 0 && end === value.length;
+    if (key === 'ArrowLeft') return end === 0 || allSelected;
+    if (key === 'ArrowRight') return start === value.length || allSelected;
+    return true;
+};
 document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const el = document.activeElement;
@@ -103,11 +108,6 @@ document.addEventListener('keydown', (event) => {
     }
     const direction = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
     if (!direction) return;
-    if (isTextField(el)) {
-        const start = el.selectionStart, end = el.selectionEnd, length = el.value.length;
-        const allSelected = start === 0 && end === length;
-        if (event.key === 'ArrowLeft' && !(end === 0 || allSelected)) return;
-        if (event.key === 'ArrowRight' && !(start === length || allSelected)) return;
-    }
+    if (isTextField(el) && !atEdge(el, event.key)) return;
     if (moveFocus(direction)) event.preventDefault();
 });
