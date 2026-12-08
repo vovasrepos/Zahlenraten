@@ -72,7 +72,9 @@ class GameTests(unittest.TestCase):
         page = self.guess(30).get_data(as_text=True)
         self.assertIn('data-lower="31" data-upper="100"', page)
         page = self.guess(44).get_data(as_text=True)
-        self.assertIn('data-shortcut="n"', page)
+        self.assertIn('data-shortcut="n" accesskey="n"', page)
+        self.assertIn('accesskey="a"', page)
+        self.assertIn('accesskey="s"', start_page)
 
     def test_complete_game_and_history(self):
         self.start()

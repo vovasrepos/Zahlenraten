@@ -19,13 +19,13 @@
                 <span class="player-name">Spieler: <strong>{{ game['player_name'] }}</strong></span>
                 <form action="{{ url_for('end_game') }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session['csrf_token'] }}">
-                    <button class="button secondary end-button" type="submit"><span class="desktop-word">Spiel </span>beenden</button>
+                    <button class="button secondary end-button" type="submit" accesskey="x" aria-keyshortcuts="Alt+X"><span class="desktop-word">Spiel </span>beenden</button>
                 </form>
             </div>
             {% else %}
             <nav aria-label="Hauptnavigation">
-                <a href="{{ url_for('rules') }}" data-shortcut="r" aria-keyshortcuts="R"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
-                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}" data-shortcut="b" aria-keyshortcuts="B">Bestenliste</a>
+                <a href="{{ url_for('rules') }}" data-shortcut="r" accesskey="r" aria-keyshortcuts="R Alt+R"{% if request.endpoint == 'rules' %} aria-current="page"{% endif %}>Spielregeln</a>
+                <a href="{% if request.endpoint in ['index', 'result'] %}#bestenliste{% else %}{{ url_for('index') }}#bestenliste{% endif %}" data-shortcut="b" accesskey="b" aria-keyshortcuts="B Alt+B">Bestenliste</a>
                 <button class="shortcut-button" type="button" data-shortcut="?" aria-keyshortcuts="Shift+?" aria-haspopup="dialog" aria-controls="shortcuts" hidden><kbd aria-hidden="true">?</kbd> <span class="shortcut-label">Tastenkürzel</span></button>
             </nav>
             {% endif %}
